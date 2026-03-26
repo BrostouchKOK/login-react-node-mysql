@@ -1,9 +1,10 @@
 import React from 'react'
+import Login from './components/Login'
 
 const App = () => {
   return (
-    <div>
-      App
+    <div className='bg-amber-200'>
+      <Login/>
     </div>
   )
 }
