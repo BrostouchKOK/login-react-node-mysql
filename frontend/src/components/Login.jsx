@@ -1,21 +1,36 @@
+import axios from "axios";
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 const Login = () => {
-    const [formData, setFormData]= useState({
-        email : "",
-        password: "",
-    })
-    const handleOnChange = (e)=>{
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        })
-    }
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const handleOnChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
-    const handleSubmit = (e)=>{
-        e.preventDefault();
-        console.log(formData)
-    }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    axios
+      .post("http://localhost:8081/api/login", formData)
+      .then((res) => {
+        if (res.data.success) {
+          toast.success(res.data.message);
+          setFormData({
+            email: "",
+            password: "",
+          });
+        } else {
+          toast.error(res.data.message);
+        }
+      })
+      .catch((err) => console.log(err));
+  };
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
       <div className="w-full max-w-sm p-6 bg-white rounded-2xl shadow-md">

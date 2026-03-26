@@ -1,10 +1,13 @@
 import React from 'react'
 import Login from './components/Login'
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const App = () => {
   return (
-    <div className='bg-amber-200'>
+    <div>
       <Login/>
+      <ToastContainer />
     </div>
   )
 }
